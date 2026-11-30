@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Evan Lopez Photography</title>
+  <meta name="description" content="Street-photography by Evan Lopez.">
+  <!-- EXTERNAL CSS: the main stylesheet (css/styles.css) is linked here in <head> and styles every page. -->
+  <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- HEADER (id="top", styled in styles.css): site name and main navigation, repeated on all 4 pages -->
+  <header id="top">
+    <div class="wrap">
+      <a class="logo" href="index.html">Evan Lopez</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <!-- HERO: class="hero" (styles.css). Headline and a call-to-action link styled as a button (.btn). -->
+    <section class="hero">
+      <h1>Stills in motion.</h1>
+      <p>I'm Evan Lopez, an artist and software developer</p>
+      <a class="btn" href="portfolio.html">View the portfolio</a>
+    </section>
+    <!-- FILM STRIP: class="strip" uses CSS Grid (styles.css) to show three featured photos in dark film frames. -->
+    <section class="strip" aria-label="Featured photographs">
+      <img src="images/OaxacaCalle.jpg" alt="Mexican Serviceman">
+      <img src="images/oaxacastairwell.jpg" alt="Men assisting injured colleague">
+      <img src="images/FranknSteve.jpg" alt="Comediens Stephen Furey and Frank Castillo at a house party">
+    </section>
+    <section>
+      <h2>Available for commissions</h2>
+      <p>Editorial, travel and print work. See the <a href="about.html">about page</a> for my background or <a href="contact.html">get in touch</a> to talk about a project.</p>
+    </section>
+  </main>
+  <!-- FOOTER: dark band at the bottom of every page, styled by the footer rule in styles.css -->
+  <footer>
+    <div class="wrap">&copy; 2026 Evan Lopez</div>
+  </footer>
+</body>
+</html>

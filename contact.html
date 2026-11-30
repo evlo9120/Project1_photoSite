@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Evan Lopez Photography</title>
+  <meta name="description" content="Contact Evan Lopez for commissions.">
+  <!-- external css -> the main stylesheet (css/styles.css) is linked here in <head> and styles every page. -->
+  <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- hdr -->
+  <header id="top">
+    <div class="wrap">
+      <a class="logo" href="index.html">Evan Lopez</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+  </header>
+  <main id="main" class="wrap">
+    <div class="page-title"><h1>Contact</h1><p>Tell me about your project. I reply within two business days.</p></div>
+        <!-- mailto link opens email app -->
+    <p>Prefer email? Write to Evan Lopez at <a href="mailto:evanllopez@protonmail.com">evanllopez@protonmail.com</a>.</p>
+    <!-- form-> styled by the form, label, input and textarea rules in styles.css. Each <label> is tied to its field with for/id so screen readers announce it. -->
+    <form action="mailto:evanllopez@protonmail.com" method="post" enctype="text/plain">
+      <div><label for="name">Name</label><input id="name" name="name" type="text" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+      <div><label for="type">Project type</label>
+        <select id="type" name="type"><option>Editorial</option><option>Travel</option><option>Print order</option></select></div>
+      <div><label for="msg">Message</label><textarea id="msg" name="msg" rows="5" required></textarea></div>
+      <!-- inline css -> style attribute below is applied to this one element only. -->
+      <button class="btn" type="submit" style="justify-self: start;">Send message</button>
+    </form>
+  </main>
+  <!-- ftr -->
+  <footer>
+    <div class="wrap">&copy; 2026 Evan Lopez</div>
+  </footer>
+</body>
+</html>

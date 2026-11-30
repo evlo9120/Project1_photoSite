@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Evan Lopez Photography</title>
+  <meta name="description" content="Selected photographs by Evan Lopez.">
+  <!-- external css -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- internal css -- page specific rule: centered title -->
+  <style>
+    .page-title h1 { text-align: center; }
+    .page-title p { margin-inline: auto; text-align: center; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- hdr -->
+  <header id="top">
+    <div class="wrap">
+      <a class="logo" href="index.html">Evan Lopez</a>
+      <nav aria-label="Main">
+        <ul>
+          <!-- accesskey: keyboard shortcuts. Mac: Control+Option+key. Windows: Alt+key (Firefox: Alt+Shift+key) -->
+          <li><a href="index.html" accesskey="h">Home</a></li>
+          <li><a href="portfolio.html" aria-current="page" accesskey="p">Portfolio</a></li>
+          <li><a href="about.html" accesskey="a">About</a></li>
+          <li><a href="contact.html" accesskey="c">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="page-title"><h1>Portfolio</h1><p>Selected Stills</p></div>
+
+    <!-- select: dropdown filter for the gallery. the css in styles.css reads the chosen option
+         and hides any figure whose data-location doesn't match. the form only wraps the select, nothing is submitted -->
+    <form class="filter">
+      <label for="filter">Show photos from</label>
+      <select id="filter" name="filter" accesskey="f">
+        <option value="all">Everywhere</option>
+        <option value="oaxaca">Oaxaca</option>
+        <option value="cdmx">Mexico City</option>
+        <option value="aguascalientes">Aguascalientes</option>
+        <option value="california">California</option>
+      </select>
+    </form>
+
+    <!-- galery -- grid auto-fit so columns adjust to screen width.
+         data-location: custom attribute on each figure, used by the filter above -->
+    <section class="gallery" aria-label="Photo gallery">
+      <figure data-location="oaxaca"><img src="images/OaxacaHombre.jpg" alt="A man in a traditional outfit standing in a market"><figcaption>Oaxaca De Juarez, México</figcaption></figure>
+      <figure data-location="california"><img src="images/FranknSteve.jpg" alt="Comedians Stephen Furey and Frank Castillo at a house party"><figcaption>Studio City, Calif.</figcaption></figure>
+      <figure data-location="cdmx"><img src="images/cdmxMass.jpg" alt="Cosplay on a float during Pride Month"><figcaption>Colonia Tabacalera, Ciudad de México, México</figcaption></figure>
+      <figure data-location="california"><img src="images/SpennyDblBird.jpg" alt="Spencer in Pedro"><figcaption>Downtown San Pedro, Calif.</figcaption></figure>
+      <figure data-location="oaxaca"><img src="images/OaxacaCalle.jpg" alt="Mexican Serviceman"><figcaption>Oaxaca De Juarez, México</figcaption></figure>
+      <figure data-location="aguascalientes"><img src="images/TioEnAguas.jpg" alt="Tio Hugo"><figcaption>Barrio San Marcos, Aguascalientes, México</figcaption></figure>
+      <figure data-location="oaxaca"><img src="images/Tecate.jpg" alt="Man outside bar"><figcaption>Oaxaca De Juarez, México</figcaption></figure>
+      <figure data-location="california"><img src="images/DTrejo.jpg" alt="Comedian Danny Trejo"><figcaption>Que Sera, Long Beach, Calif.</figcaption></figure>
+      <figure data-location="california"><img src="images/Cloud.jpg" alt="Lakeside with the boys"><figcaption>middle of nowhere, Calif.</figcaption></figure>
+      <figure data-location="aguascalientes"><img src="images/Cholitos.jpg" alt="Lowrider event"><figcaption>Barrio San Marcos, Aguascalientes, México</figcaption></figure>
+      <figure data-location="oaxaca"><img src="images/oaxacastairwell.jpg" alt="Men assisting injured colleague"><figcaption>Oaxaca De Juarez, México</figcaption></figure>
+      <figure data-location="oaxaca"><img src="images/OaxacaAmarillo.jpg" alt="Yellow building"><figcaption>Oaxaca De Juarez, México</figcaption></figure>
+    </section>
+  </main>
+  <!-- ftr -- address: semantic element for contact info -->
+  <footer>
+    <div class="wrap">
+      <address>&copy; 2026 Evan Lopez &middot; <a href="mailto:evanllopez@protonmail.com">evanllopez@protonmail.com</a></address>
+    </div>
+  </footer>
+</body>
+</html>

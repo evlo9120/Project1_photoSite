@@ -1,0 +1,139 @@
+/* =====================================================================
+   MAIN EXTERNAL STYLESHEET  (css/styles.css)
+   WHAT: The primary stylesheet. Every page links to it from <head>.
+   WHERE: css/styles.css, linked with <link rel="stylesheet" href="css/styles.css">
+   HOW: Holds colors, type, layout and components for the whole site.
+   ===================================================================== */
+
+/* ---- CUSTOM PROPERTIES (CSS variables) ----
+   WHAT: Named values reused everywhere.  WHERE: the :root pseudo-class (the <html> element).
+   HOW: Change a color here and it updates the whole site. Contrast checked with WebAIM. */
+:root {
+  --paper: #EEF0F2;   /* page background */
+  --ink: #1A2330;     /* main text (about 14:1 on paper) */
+  --slate: #4A5666;   /* secondary text (about 6:1 on paper) */
+  --accent: #0B5C63;  /* links and buttons (about 7:1 on paper) */
+  --film: #121820;    /* dark film-frame border */
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---- UNIVERSAL SELECTOR (*) ----
+   WHAT: Matches every element.  WHERE: whole site.
+   HOW: Makes padding and borders count inside element widths. */
+* { box-sizing: border-box; }
+
+/* ---- ELEMENT (TYPE) SELECTORS: body, h1, h2, p, a, img ----
+   WHAT: Style every tag of that name.  WHERE: all pages.  HOW: base typography. */
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.7 var(--sans); }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 400; }
+h2 { font-size: 1.8rem; }
+p { max-width: 62ch; }              /* keeps line length readable */
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; }
+
+/* ---- CLASS SELECTOR (.wrap) ----
+   WHAT: Matches elements with class="wrap".  WHERE: <header>, <main>, <footer> contents.
+   HOW: Centers content and limits its width. */
+.wrap { width: min(1100px, 92%); margin-inline: auto; }
+
+/* ---- ID SELECTOR (#top) ----
+   WHAT: Matches the one element with id="top".  WHERE: the <header> on each page.
+   HOW: Gives the header its bottom rule; the id also serves as the skip-link target. */
+#top { border-bottom: 2px solid var(--ink); padding: 1rem 0; }
+
+/* ---- FLEXBOX + DESCENDANT SELECTOR (#top .wrap) ----
+   WHAT: Selects .wrap only when it is inside #top.  WHERE: site header.
+   HOW: Puts the logo on the left and navigation on the right. */
+#top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.logo { font: 1.4rem var(--serif); color: var(--ink); text-decoration: none; }
+
+/* ---- CHILD SELECTOR (nav ul > li) ----
+   WHAT: Matches only direct children.  WHERE: main navigation list.
+   HOW: Lays the links out in a row. */
+nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+nav ul > li a { color: var(--ink); text-decoration: none; padding: .25rem 0; }
+
+/* ---- ATTRIBUTE SELECTOR (a[aria-current="page"]) ----
+   WHAT: Matches elements by attribute value.  WHERE: the nav link of the page you are on.
+   HOW: Underlines the current page. */
+a[aria-current="page"] { border-bottom: 3px solid var(--accent); font-weight: 700; }
+
+/* ---- PSEUDO-CLASSES (:hover, :focus-visible) ----
+   WHAT: Style an element in a particular state.  WHERE: links, buttons, form fields.
+   HOW: Gives visible feedback for mouse and keyboard users. */
+nav a:hover, .btn:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px;
+}
+
+/* ---- SKIP LINK (.skip) ---- Hidden until focused with Tab. Helps keyboard users. */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+/* ---- HERO (index.html) ---- Big headline over a film strip. */
+.hero { padding: 4rem 0 2rem; }
+.hero p { color: var(--slate); font-size: 1.2rem; }
+
+/* ---- BUTTON (.btn) ----
+   WHAT: Link styled as a button.  WHERE: index.html hero and contact form. */
+.btn { display: inline-block; background: var(--accent); color: #fff; border: 0; padding: .7rem 1.6rem;
+  font: 700 1rem var(--sans); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--ink); color: #fff; }
+
+/* ---- CSS GRID (.strip, .gallery) ----
+   WHAT: Two-dimensional layout.  WHERE: film strip on index.html, photo grid on portfolio.html.
+   HOW: .strip is three equal frames; .gallery auto-fits as many columns as fit. */
+/* .strip: plain three-photo row, no frame or decoration, so the photos carry the page */
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+.strip img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; padding: 1rem 0 3rem; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; border: 10px solid var(--film); }
+.gallery figcaption { color: var(--slate); font-size: .95rem; padding-top: .5rem; }
+/* :nth-child(3n+1) — structural pseudo-class: every third photo starts a wider frame */
+.gallery figure:nth-child(3n+1) img { border-color: var(--accent); }
+
+/* ---- PAGE LAYOUT HELPERS ---- */
+main { padding-bottom: 3rem; }
+.page-title { padding: 3rem 0 1rem; }
+.two-col { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start; }
+.two-col img { border: 10px solid var(--film); }
+
+/* ---- FORM (contact.html) ---- */
+form { display: grid; gap: 1rem; max-width: 36rem; }
+label { font-weight: 700; }
+input, textarea, select { width: 100%; padding: .65rem; font: inherit; border: 2px solid var(--slate); background: #fff; color: var(--ink); }
+
+/* ---- FOOTER ---- */
+footer { background: var(--film); color: #D5DBE2; padding: 1.5rem 0; font-size: .95rem; }
+footer a { color: #fff; }
+
+/* ---- FILTER (portfolio.html) ----
+   .filter: lays out the label and dropdown in a row above the gallery */
+.filter { display: flex; align-items: center; gap: .75rem; max-width: none; margin: 1rem 0 2rem; }
+.filter label { white-space: nowrap; }
+#filter { max-width: 14rem; }
+
+/* attribute selector [data-location] + :has() + :checked
+   WHAT: when an option is selected, hide every figure that doesn't match it.
+   WHERE: gallery on portfolio.html. HOW: :has() looks for the checked option anywhere inside <main>. */
+main:has(#filter option[value="oaxaca"]:checked) .gallery figure:not([data-location="oaxaca"]),
+main:has(#filter option[value="cdmx"]:checked) .gallery figure:not([data-location="cdmx"]),
+main:has(#filter option[value="aguascalientes"]:checked) .gallery figure:not([data-location="aguascalientes"]),
+main:has(#filter option[value="california"]:checked) .gallery figure:not([data-location="california"]) {
+  display: none;
+}
+
+/* address: browsers italicize it by default, so reset it to match the footer text */
+address { font-style: normal; }
+
+/* ---- MEDIA QUERY (responsive) ----
+   WHAT: Rules that apply only on narrow screens.  WHERE: whole site.
+   HOW: Stacks columns and shrinks the film strip on phones. */
+@media (max-width: 700px) {
+  .strip { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
